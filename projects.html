@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Mateen Ahmad</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Lightbox Gallery Styles */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        .lightbox.active {
+            display: flex;
+        }
+        .lightbox img {
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: 12px;
+            box-shadow: 0 0 30px rgba(0, 210, 255, 0.3);
+            border: 2px solid rgba(0, 210, 255, 0.5);
+            object-fit: contain;
+        }
+        .lightbox-caption {
+            margin-top: 20px;
+            color: #00d2ff;
+            font-size: 1rem;
+            text-align: center;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .lightbox-close:hover {
+            color: #00d2ff;
+            transform: scale(1.1);
+        }
+        .lightbox-prev, .lightbox-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 50px;
+            color: white;
+            cursor: pointer;
+            background: rgba(0,0,0,0.5);
+            padding: 10px 20px;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+        .lightbox-prev { left: 20px; }
+        .lightbox-next { right: 20px; }
+        .lightbox-prev:hover, .lightbox-next:hover {
+            background: #00d2ff;
+            color: #0a0a0a;
+        }
+        .image-counter {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            background: rgba(0,0,0,0.6);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        .loading-spinner {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 30px;
+            color: #00d2ff;
+        }
+        .lightbox img.loading {
+            opacity: 0.5;
+        }
+        .project-tech span i {
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h1 class="page-title">Featured <span class="gradient-text">Projects</span></h1>
+            <p class="page-subtitle">Real-world solutions I've built</p>
+        </div>
+
+        <div class="projects-container">
+            <!-- Featured SaaS Project -->
+            <div class="project-card-large">
+                <div class="project-badge"><i class="fas fa-crown"></i> Featured SaaS</div>
+                <h2><i class="fas fa-school"></i> School Management System</h2>
+                <p>A complete SaaS-based school management solution that handles student enrollment, attendance tracking, grade management, fee collection, parent-teacher communication, and real-time analytics. Built for educational institutions to digitize their operations.</p>
+                <div class="project-tech">
+                    <span><i class="fab fa-react"></i> React.js</span>
+                    <span><i class="fab fa-node-js"></i> Node.js</span>
+                    <span><i class="fas fa-database"></i> MongoDB</span>
+                    <span><i class="fab fa-express"></i> Express</span>
+                    <span><i class="fas fa-lock"></i> JWT Auth</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" class="project-link" onclick="openGallery('school-project'); return false;"><i class="fas fa-images"></i> View Gallery</a>
+                    <a href="#" class="project-link" onclick="openGallery('school-project'); return false;"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                </div>
+            </div>
+
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-icon"><i class="fas fa-school"></i></div>
+                    <h3>School Management System</h3>
+                    <p>Complete SaaS solution for educational institutions with admin, teacher, parent, and student panels.</p>
+                    <div class="project-tech">
+                        <span>MERN</span>
+                        <span>Tailwind</span>
+                        <span>JWT</span>
+                    </div>
+                    <a href="#" class="project-link" onclick="openGallery('school-project'); return false;">View Gallery →</a>
+                </div>
+
+                <!-- Movie OTT Platform - NEW -->
+                <div class="project-card">
+                    <div class="project-icon"><i class="fas fa-film"></i></div>
+                    <h3>Static Movie OTT Platform</h3>
+                    <p>A fully responsive movie streaming platform UI with movie cards, categories, search functionality, and trailer modals. Perfect for showcasing frontend skills.</p>
+                    <div class="project-tech">
+                        <span><i class="fab fa-html5"></i> HTML5</span>
+                        <span><i class="fab fa-css3-alt"></i> CSS3</span>
+                        <span><i class="fab fa-js"></i> JavaScript</span>
+                        <span><i class="fas fa-tv"></i> Responsive</span>
+                    </div>
+                    <a href="#" class="project-link" onclick="openGallery('ott-project'); return false;">View Gallery →</a>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-icon"><i class="fas fa-tasks"></i></div>
+                    <h3>Project Management Tool</h3>
+                    <p>Team collaboration tool with task assignment, deadline tracking, and progress reports.</p>
+                    <div class="project-tech">
+                        <span><i class="fab fa-java"></i> Java</span>
+                        <span>Spring Boot</span>
+                        <span><i class="fas fa-database"></i> MongoDB</span>
+                    </div>
+                    <a href="#" class="project-link" onclick="openGallery('pm-project'); return false;">View Gallery →</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Extra note about OTT Platform -->
+        <div style="margin-top: 2rem; text-align: center; padding: 1rem; background: rgba(0,210,255,0.05); border-radius: 12px;">
+            <p style="color: #aaa;"><i class="fas fa-info-circle" style="color: #00d2ff;"></i> Static Movie OTT Platform includes: Movie listing, genre filtering, search bar, responsive design, and trailer popups.</p>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox" onclick="closeLightboxOnBg(event)">
+        <div class="loading-spinner" id="loadingSpinner">
+            <i class="fas fa-spinner fa-pulse"></i>
+        </div>
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <span class="lightbox-prev" onclick="prevImage()">&#10094;</span>
+        <span class="lightbox-next" onclick="nextImage()">&#10095;</span>
+        <img id="lightbox-img" src="" alt="Project Screenshot" onload="imageLoaded()" onerror="imageError()">
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+        <div class="image-counter" id="image-counter"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // ⚠️ IMPORTANT: Apni REAL WebP images ke URLs yahan daalein ⚠️
+        // Images ko compress karne ke baad "images/" folder me rakhein
+        
+        const projectImages = {
+            'school-project': {
+                name: '🏫 School Management System - SaaS Platform',
+                images: [
+                    'images/monthlyfee.webp',
+                    'images/feedefaulter.webp',
+                    'images/classes.webp'
+                ]
+            },
+            'ott-project': {
+                name: '🎬 Static Movie OTT Platform - Saas Streaming UI',
+                images: [
+                    'images/home.webp',
+                    'images/browse.webp',
+                    'images/plans.webp'
+                ]
+            },
+            'pm-project': {
+                name: '✅ Project Management Tool',
+                images: [
+                    'images/dashboard.webp',
+                    'images/tasks.webp',
+                    'images/reports.webp'
+                ]
+            }
+        };
+
+        let currentProject = '';
+        let currentImageIndex = 0;
+        let currentImages = [];
+
+        function openGallery(projectId) {
+            currentProject = projectId;
+            currentImages = projectImages[projectId].images;
+            currentImageIndex = 0;
+            
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            const caption = document.getElementById('lightbox-caption');
+            const counter = document.getElementById('image-counter');
+            const spinner = document.getElementById('loadingSpinner');
+            
+            spinner.style.display = 'block';
+            img.style.opacity = '0.5';
+            
+            img.src = currentImages[0];
+            caption.innerHTML = projectImages[projectId].name + ' - Image 1 of ' + currentImages.length;
+            counter.innerHTML = '1 / ' + currentImages.length;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function imageLoaded() {
+            const spinner = document.getElementById('loadingSpinner');
+            const img = document.getElementById('lightbox-img');
+            spinner.style.display = 'none';
+            img.style.opacity = '1';
+        }
+
+        function imageError() {
+            const spinner = document.getElementById('loadingSpinner');
+            const img = document.getElementById('lightbox-img');
+            spinner.style.display = 'none';
+            img.style.opacity = '1';
+            img.src = 'https://placehold.co/800x500/1a1a2e/00d2ff?text=Screenshot+Coming+Soon';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeLightboxOnBg(event) {
+            if (event.target === document.getElementById('lightbox')) {
+                closeLightbox();
+            }
+        }
+
+        function prevImage() {
+            if (currentImages.length === 0) return;
+            currentImageIndex--;
+            if (currentImageIndex < 0) {
+                currentImageIndex = currentImages.length - 1;
+            }
+            updateLightboxImage();
+        }
+
+        function nextImage() {
+            if (currentImages.length === 0) return;
+            currentImageIndex++;
+            if (currentImageIndex >= currentImages.length) {
+                currentImageIndex = 0;
+            }
+            updateLightboxImage();
+        }
+
+        function updateLightboxImage() {
+            const img = document.getElementById('lightbox-img');
+            const caption = document.getElementById('lightbox-caption');
+            const counter = document.getElementById('image-counter');
+            const spinner = document.getElementById('loadingSpinner');
+            
+            spinner.style.display = 'block';
+            img.style.opacity = '0.5';
+            img.src = currentImages[currentImageIndex];
+            caption.innerHTML = projectImages[currentProject].name + ' - Image ' + (currentImageIndex + 1) + ' of ' + currentImages.length;
+            counter.innerHTML = (currentImageIndex + 1) + ' / ' + currentImages.length;
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            const lightbox = document.getElementById('lightbox');
+            if (lightbox.classList.contains('active')) {
+                if (e.key === 'ArrowLeft') {
+                    prevImage();
+                } else if (e.key === 'ArrowRight') {
+                    nextImage();
+                } else if (e.key === 'Escape') {
+                    closeLightbox();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
